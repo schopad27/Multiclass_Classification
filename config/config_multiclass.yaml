@@ -1,0 +1,19 @@
+project:
+  name: "multiclass_classification"
+  problem_type: "multiclass"
+
+data:
+  raw_path: "data/raw/data.csv"
+  target_col: "target"
+  n_folds: 5
+  seed: 42
+
+metrics:
+  primary: "log_loss"
+  eval_metrics: ["accuracy", "log_loss", "f1_macro", "roc_auc_ovr"]
+  average_strategy: "macro" # options: macro, weighted, micro
+
+features:
+  drop_correlated: true
+  corr_threshold: 0.85
+  relevance_method: "f_classif" # ANOVA F-score for multiclass relevance
