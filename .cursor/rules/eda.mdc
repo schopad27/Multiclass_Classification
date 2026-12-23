@@ -1,0 +1,15 @@
+---
+description: EDA step — stratified split and train-only exploration
+globs: src/eda.py
+alwaysApply: false
+---
+
+# EDA
+
+- Split once with sklearn `train_test_split`: `test_size=0.2`, fixed `random_state`, `stratify=y`.
+- Stratify on the label so every class (not just two) appears in train and test when counts allow.
+- Save `outputs/eda/train.csv` and `test.csv`. Reset indexes after the split.
+- Run Deepchecks / AutoViz / ydata-profiling on the **training** frame only.
+- Deepchecks `train_test_validation` may compare train vs test for drift; still do not fit models here.
+- Export `LABEL_COLUMN` for `main.py`. Do not encode labels in this module (that happens in shortlist/optimize).
+- Keep a small compat shim only if a reporting library needs older sklearn metric signatures.

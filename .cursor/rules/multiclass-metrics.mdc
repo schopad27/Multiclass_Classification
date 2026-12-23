@@ -1,0 +1,57 @@
+---
+description: Multiclass scoring, metrics, and class-count rules (do not copy binary positive-class logic)
+alwaysApply: true
+---
+
+# Multiclass adaptations
+
+Support `n_classes >= 2`. Discover labels from data. Do not hardcode two class names.
+
+## Scores and predictions
+
+```python
+# BAD — binary positive column and 0.5 threshold
+score = model.predict_proba(Z)[:, 1]
+pred = (score > 0.5).astype(int)
+
+# GOOD — full probability matrix; class = argmax
+proba = model.predict_proba(Z)          # (n_samples, n_classes)
+pred = proba.argmax(axis=1)
+# Ridge / SVC without proba: decision_function, then argmax on axis 1
+```
+
+## Metrics
+
+```python
+# BAD
+roc_auc_score(y, score)
+f1_score(y, pred)
+tn, fp, fn, tp = confusion_matrix(y, pred).ravel()
+
+# GOOD
+- ROC-AUC: for 3+ classes, use roc_auc_score(y, proba, multi_class="ovr", average="macro") where proba = model.predict_proba(X). For 2 classes, pass proba[:, 1]. Do not use decision_function. SVC needs probability=True wherever it is scored.
+f1_score(y, pred, average="macro", zero_division=0)
+precision_score(y, pred, average="macro", zero_division=0)
+recall_score(y, pred, average="macro", zero_division=0)
+cm = confusion_matrix(y, pred)   # shape (K, K)
+- Scores: use full predict_proba shape (n_samples, n_classes), never [:, 1]. Do not threshold at 0.5; use predict / argmax.
+```
+
+- Default primary metric: macro OvR ROC-AUC.
+- Badly imbalanced data: `average="weighted"` for F1/precision/recall is allowed; say so in comments.
+- Average precision: skip or use one-vs-rest per class; do not call binary `average_precision_score` on a vector.
+- SVC: `probability=True` and/or `decision_function_shape="ovr"` so scores are `(n, K)`.
+- Stacking meta-learner: `LogisticRegression` (multinomial). Soft vote averages class probabilities.
+- Errors for Jaccard overlap: `pred != y` (still a boolean matrix of wrong rows).
+
+## Labels
+
+```python
+# BAD
+if len(encoder.classes_) != 2:
+    raise ValueError("Binary target expected")
+
+# GOOD
+if len(encoder.classes_) < 2:
+    raise ValueError("Need at least two classes")
+```

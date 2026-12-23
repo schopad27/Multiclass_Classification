@@ -1,0 +1,24 @@
+schema_type: dataframe
+api: pandas
+columns:
+  petal_length:
+    dtype: float64
+    greater_than_or_equal_to: 0
+  petal_width:
+    dtype: float64
+    greater_than_or_equal_to: 0
+  sepal_length:
+    dtype: float64
+    greater_than_or_equal_to: 0
+  sepal_width:
+    dtype: float64
+    greater_than_or_equal_to: 0
+  label:
+    dtype: object
+    isin:
+    - Iris-setosa
+    - Iris-versicolor
+    - Iris-virginica
+index:
+- dtype: int64
+coerce: true

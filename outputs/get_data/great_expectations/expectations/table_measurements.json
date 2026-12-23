@@ -1,0 +1,169 @@
+{
+  "expectations": [
+    {
+      "id": "fe50d420-d0a7-433d-a306-b4c987902606",
+      "kwargs": {
+        "column_set": [
+          "petal_length",
+          "petal_width",
+          "sepal_length",
+          "sepal_width",
+          "label"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_table_columns_to_match_set"
+    },
+    {
+      "id": "755840cc-d1d6-48b5-b63f-4014daa83dd9",
+      "kwargs": {
+        "column": "petal_length"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_to_exist"
+    },
+    {
+      "id": "d35f64f0-27f7-419d-b66d-ce53d85ef1e7",
+      "kwargs": {
+        "column": "petal_length"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "ab0294b1-0d87-4499-9b7f-ea6e840cca83",
+      "kwargs": {
+        "column": "petal_width"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_to_exist"
+    },
+    {
+      "id": "9ca37e12-9901-4841-869f-6ccbccea96c9",
+      "kwargs": {
+        "column": "petal_width"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "57cc452f-2283-4869-a243-e2444867d32e",
+      "kwargs": {
+        "column": "sepal_length"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_to_exist"
+    },
+    {
+      "id": "40e7c356-cdeb-472b-a705-bc4b9d32c793",
+      "kwargs": {
+        "column": "sepal_length"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "6bdd7fc2-5d3c-4b6f-802e-32055cd2e018",
+      "kwargs": {
+        "column": "sepal_width"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_to_exist"
+    },
+    {
+      "id": "1f2a2b86-8484-4c73-b733-3b3009dc8633",
+      "kwargs": {
+        "column": "sepal_width"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "d171ca1a-e66a-4094-8939-8b0a5bf3f60f",
+      "kwargs": {
+        "column": "label"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_to_exist"
+    },
+    {
+      "id": "9a7e077a-4602-4f8e-b777-ae388fec7bfc",
+      "kwargs": {
+        "column": "label"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "088bf9b3-510f-4280-a8c0-905e2138bca3",
+      "kwargs": {
+        "column": "label",
+        "value_set": [
+          "Iris-setosa",
+          "Iris-versicolor",
+          "Iris-virginica"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "98e8b1f9-783f-499d-afa0-5bc2e9ad4b4c",
+      "kwargs": {
+        "column": "petal_length",
+        "min_value": 0.0
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "eea4e4f5-9d92-43f6-9f8b-20607241cc4d",
+      "kwargs": {
+        "column": "petal_width",
+        "min_value": 0.0
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "8106c3d7-b16d-4de2-9f35-e19442541b0e",
+      "kwargs": {
+        "column": "sepal_length",
+        "min_value": 0.0
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "92343b56-450b-4409-b432-730f3d4cbf70",
+      "kwargs": {
+        "column": "sepal_width",
+        "min_value": 0.0
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    }
+  ],
+  "id": "1b3ce041-6a7c-4187-98d1-7855ba031ca0",
+  "meta": {
+    "great_expectations_version": "1.25.0"
+  },
+  "name": "table_measurements",
+  "notes": null
+}

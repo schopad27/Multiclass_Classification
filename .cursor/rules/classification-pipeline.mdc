@@ -1,0 +1,42 @@
+---
+description: Generate and keep a modular sklearn classification pipeline (Get Data through predict)
+alwaysApply: true
+---
+
+# Classification pipeline
+
+Copy these `.cursor/rules` into a new repo, put a CSV in `data/raw/`, then generate K-class classification with the same modules as this playbook.
+
+## Modules (match `main.py`)
+
+1. `src/get_data.py` — load CSV unchanged; quality checks; write `outputs/get_data/`
+2. `src/eda.py` — stratified train/test split; EDA on **train only**; write `outputs/eda/`
+3. `src/data_preparation.py` — optional extra transforms; may return `None`
+4. `src/shortlist.py` — CV many model families on train; pick a diverse shortlist
+5. `src/optimize_model.py` — random search + vote/stack; score test **once**; save joblib
+6. `main.py` — train (1) vs predict (anything else)
+
+Keep raw data immutable. Artifacts go under `outputs/<step>/`.
+
+## Style
+
+- Functional Python: small functions, plain dicts. No custom model class hierarchy.
+- Exception: sklearn `TransformerMixin` wrappers (e.g. feature-plan step) are allowed.
+- Learn encoders, imputers, scalers, and feature plans on **training folds only**.
+- `test_df` is for a column check and a final score after the winner is chosen. Never tune on it.
+- Libraries: pandas, numpy, scikit-learn, scipy. Skip xgboost/lightgbm if missing.
+
+## Generate this layout
+
+```text
+main.py
+src/get_data.py
+src/eda.py
+src/data_preparation.py
+src/shortlist.py
+src/optimize_model.py
+data/raw/<csv>
+outputs/
+```
+
+Do not invent extra stages. If preparation is empty, return `None` and pass EDA frames into shortlist.

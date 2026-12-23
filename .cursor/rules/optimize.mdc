@@ -1,0 +1,17 @@
+---
+description: Optimize step — randomized search, ensembles, one test score, save and predict
+globs: src/optimize_model.py
+alwaysApply: false
+---
+
+# Optimize
+
+- Search feature-plan flags, imputer strategy, and model hyperparameters together with `RandomizedSearchCV`.
+- Use `scipy.stats.loguniform` for `C`, learning rates, and MLP `alpha`.
+- CV: `StratifiedKFold`, `scoring` = macro OvR ROC-AUC (custom scorer if needed).
+- SVC search space must include `probability=True`.
+- After tuning: soft-voting the top models; stacking with `LogisticRegression` on `predict_proba`.
+- Pick the winner by CV score, refit on all training rows, then score the held-out test **once**.
+- Persist `outputs/optimize_model/final_model.joblib` with `pipeline`, `label_encoder`, `feature_names`, `model_name`, metrics, and `class_labels`.
+- Interactive predict: parse `Feature=value` pairs; print predicted class **and** probability for every class (not only one positive class).
+- Confusion matrix in test metrics is K×K, not tn/fp/fn/tp.
