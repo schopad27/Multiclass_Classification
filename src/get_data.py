@@ -16,8 +16,14 @@ from pptx.util import Emu, Inches, Pt
 
 matplotlib.use("Agg")
 
-SIZE_KEYWORDS = ("area", "length", "width", "perimeter", "size", "height", "axis")
-UNIT_INTERVAL_NAMES = {"eccentricity", "extent"}
+# petal/sepal lengths and widths must be >= 0. Iris has no [0, 1] columns.
+NON_NEGATIVE_COLUMNS = (
+    "petal_length",
+    "petal_width",
+    "sepal_length",
+    "sepal_width",
+)
+UNIT_INTERVAL_COLUMNS = ()
 
 NAVY = RGBColor(0x0E, 0x1C, 0x36)
 GOLD = RGBColor(0xC4, 0xA3, 0x5A)
@@ -38,17 +44,22 @@ def _discovered_labels(frame: pd.DataFrame, label_column: str) -> list:
 
 
 def _constraint_columns(frame: pd.DataFrame, label_column: str) -> tuple[list[str], list[str]]:
-    """Size measures (>= 0) and unit-interval columns ([0, 1]) when present."""
-    non_negative, unit_interval = [], []
-    for column in frame.columns:
-        if column == label_column or not pd.api.types.is_numeric_dtype(frame[column]):
-            continue
-        lower = column.lower()
-        if lower in UNIT_INTERVAL_NAMES:
-            unit_interval.append(column)
-        elif any(key in lower for key in SIZE_KEYWORDS):
-            non_negative.append(column)
-    return non_negative, unit_interval
+    """Iris size measures (>= 0). Unit-interval columns are unused on this table."""
+    present = [
+        column
+        for column in NON_NEGATIVE_COLUMNS
+        if column in frame.columns
+        and column != label_column
+        and pd.api.types.is_numeric_dtype(frame[column])
+    ]
+    unit_interval = [
+        column
+        for column in UNIT_INTERVAL_COLUMNS
+        if column in frame.columns
+        and column != label_column
+        and pd.api.types.is_numeric_dtype(frame[column])
+    ]
+    return present, unit_interval
 
 
 def run_get_data(
