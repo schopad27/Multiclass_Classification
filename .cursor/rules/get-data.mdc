@@ -1,0 +1,19 @@
+---
+description: Get Data step — load CSV unchanged and validate discovered multiclass labels
+globs: src/get_data.py, main.py
+alwaysApply: false
+---
+
+# Get Data
+
+- `load_data(path)` reads CSV into a DataFrame and does not change values.
+- `run_get_data` writes artifacts under `outputs/get_data/` and returns the frame.
+- Discover the label column from `main.py` / config. Do **not** hardcode two variety names.
+- Class counts: `value_counts(dropna=False)` for every label; report shares `n_c / N`.
+- Schema checks (Pandera / Great Expectations) should:
+  - reject nulls on required columns
+  - constrain size measures with `>= 0` when those columns exist
+  - constrain unit-interval columns (e.g. eccentricity, extent) to `[0, 1]` when present
+  - constrain the label with `isin(discovered_labels)`, not a fixed pair
+- D-Tale / missingno / describe / `corr()` are optional summaries, not modeling steps.
+- `main.py` keeps `RAW_DATA_PATH` as the only source path into this step.

@@ -1,0 +1,6 @@
+petal_length,petal_width,sepal_length,sepal_width,true_label,n_models_wrong
+6.3,2.8,5.1,1.5,2,14
+7.2,3.0,5.8,1.6,2,14
+6.0,2.2,5.0,1.5,2,13
+4.9,2.5,4.5,1.7,2,12
+6.2,2.2,4.5,1.5,1,12

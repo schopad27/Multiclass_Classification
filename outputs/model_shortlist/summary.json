@@ -1,0 +1,23 @@
+{
+  "class_labels": [
+    "Iris-setosa",
+    "Iris-versicolor",
+    "Iris-virginica"
+  ],
+  "n_classes": 3,
+  "rows_used": 120,
+  "iteration_scores": {
+    "iter1_baseline": 0.9991666666666665,
+    "iter2_corr_filter": 0.9901041666666666,
+    "iter3_filter_engineer": 0.9967708333333333
+  },
+  "best_iteration": "iter1_baseline",
+  "best_iteration_feature_config": {},
+  "shortlist": [
+    "LDA",
+    "XGBoost",
+    "MLPClassifier",
+    "AdaBoost",
+    "ExtraTrees"
+  ]
+}

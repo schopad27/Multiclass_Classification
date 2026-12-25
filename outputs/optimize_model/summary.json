@@ -1,0 +1,41 @@
+{
+  "model_name": "LDA",
+  "cv_roc_auc": 1.0,
+  "test_metrics": {
+    "roc_auc": 1.0,
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "confusion_matrix": [
+      [
+        10,
+        0,
+        0
+      ],
+      [
+        0,
+        10,
+        0
+      ],
+      [
+        0,
+        0,
+        10
+      ]
+    ]
+  },
+  "feature_names": [
+    "petal_length",
+    "petal_width",
+    "sepal_length",
+    "sepal_width"
+  ],
+  "class_labels": [
+    "Iris-setosa",
+    "Iris-versicolor",
+    "Iris-virginica"
+  ],
+  "bundle_path": "outputs/optimize_model/final_model.joblib",
+  "rows_used": 120
+}

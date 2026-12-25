@@ -1,0 +1,22 @@
+{
+  "data": {
+    "asset": {
+      "id": "96b5bf20-5a0f-4e72-a5a7-0816b25081ec",
+      "name": "table_frame"
+    },
+    "batch_definition": {
+      "id": "89a1bb3e-fd89-4f18-ba5e-89f9f132da64",
+      "name": "full_table"
+    },
+    "datasource": {
+      "id": "eebba1dd-e9e6-4a28-8923-9ba06071dec4",
+      "name": "table_source"
+    }
+  },
+  "id": "9cbeb5f3-d6aa-4558-8368-18e3f4a3b71f",
+  "name": "table_validation",
+  "suite": {
+    "id": "1b3ce041-6a7c-4187-98d1-7855ba031ca0",
+    "name": "table_measurements"
+  }
+}

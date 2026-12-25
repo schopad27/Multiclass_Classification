@@ -1,0 +1,8 @@
+model,cv_roc_auc,params,selected
+LDA,1.0,"{""prep__num__impute__strategy"": ""median"", ""prep__num__impute__fill_value"": 0, ""model__solver"": ""lsqr"", ""features__drop_correlated"": false, ""features__add_ratios"": false, ""features__add_log"": true}",True
+MLPClassifier,1.0,"{""features__add_log"": false, ""features__add_ratios"": true, ""features__drop_correlated"": false, ""model__alpha"": 5.4167545832474595e-05, ""model__hidden_layer_sizes"": [50], ""model__learning_rate_init"": 0.0015620693675639863, ""prep__num__impute__fill_value"": 0, ""prep__num__impute__strategy"": ""mean""}",False
+ExtraTrees,1.0,"{""prep__num__impute__strategy"": ""constant"", ""prep__num__impute__fill_value"": 0, ""model__n_estimators"": 200, ""model__min_samples_split"": 10, ""model__max_features"": ""log2"", ""model__max_depth"": null, ""model__class_weight"": ""balanced"", ""features__drop_correlated"": false, ""features__add_ratios"": true, ""features__add_log"": false}",False
+Stacking,1.0,"{""members"": [""LDA"", ""MLPClassifier"", ""ExtraTrees"", ""XGBoost"", ""AdaBoost""]}",False
+SoftVote,1.0,"{""members"": [""LDA"", ""MLPClassifier"", ""ExtraTrees""]}",False
+XGBoost,0.9989583333333332,"{""prep__num__impute__strategy"": ""median"", ""prep__num__impute__fill_value"": 0, ""features__drop_correlated"": false, ""features__add_ratios"": false, ""features__add_log"": false}",False
+AdaBoost,0.9932291666666666,"{""prep__num__impute__strategy"": ""constant"", ""prep__num__impute__fill_value"": 0, ""features__drop_correlated"": false, ""features__add_ratios"": true, ""features__add_log"": false}",False

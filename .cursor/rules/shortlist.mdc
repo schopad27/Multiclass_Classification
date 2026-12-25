@@ -1,0 +1,28 @@
+---
+description: Shortlist step — CV many families, feature plan, permutation importance, diverse pick
+globs: src/shortlist.py
+alwaysApply: false
+---
+
+# Shortlist
+
+Keep the same call tree: `prepare_data` → iterations → `cross_validate_all` → importance → `analyze_errors` → `pick_shortlist`.
+
+## Feature plan (train-fold only)
+
+- Mutual information ranks numeric columns (`mutual_info_classif` works for K classes).
+- Correlation filter: greedy keep if `|r| < 0.9` vs already kept columns; drop constants.
+- Optional `log1p` on skewed non-negative columns; optional ratios of top-MI columns.
+- Preprocess: median impute + `StandardScaler` when `scale=True`; most-frequent + one-hot for categoricals.
+
+## Models
+
+Same families as the binary project: LR, Ridge, LDA, GaussianNB, KNN, SVC-RBF, trees, forests, GB/HistGB/AdaBoost, MLP. Optional XGB/LGBM if installed. Mark linear/distance/kernel models `scale=True`.
+
+## Scoring
+
+Follow `multiclass-metrics.mdc`. Out-of-fold store `(n, K)` probabilities (or OvR decision scores). A row is wrong if `argmax != y`. Jaccard overlap and diversity penalty (`score - 0.1 * mean overlap`) stay the same.
+
+## Leakage
+
+Only `train_df` drives ranking. `test_df` is a column-schema check, never scored here. Write CSVs under `outputs/model_shortlist/`.
